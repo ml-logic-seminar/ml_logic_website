@@ -45,6 +45,41 @@ This page highlights ongoing and past research efforts connecting **AI, formal m
 <div class="paper-card" style="display: flex; flex-direction: column; align-items: flex-start; gap: 15px; margin-bottom: 30px; border: 1px solid #ddd; border-radius: 10px; padding: 15px;">
   <div>
     <h2>
+      <a href="https://arxiv.org/pdf/2609.34069" target="_blank">
+        Towards Certificate-Driven Software Porting: A Self-Improving Agentic Harness for Scientific Program Optimization
+      </a>
+      (2026)
+    </h2>
+    <p style="margin: 0; font-size: 0.9rem;">
+      <strong>Authors:</strong>
+      <a href="https://piyush-j.github.io/" target="_blank">Piyush Jha</a><sup>1</sup>,
+      <a href="https://physics.gatech.edu/user/aishik-ghosh" target="_blank">Aishik Ghosh</a><sup>1,2</sup>,
+      <a href="https://vganesh1.github.io/" target="_blank">Vijay Ganesh</a><sup>1</sup>
+    </p>
+    <p style="margin: 0; font-size: 0.9rem;">
+      <strong>Affiliations:</strong>
+      <sup>1</sup>Georgia Institute of Technology, USA &nbsp;|&nbsp;
+      <sup>2</sup>Lawrence Berkeley National Laboratory, USA
+    </p>
+    <div style="height: 200px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+      <img loading="lazy" src="{{ site.baseurl }}/assets/img/cdes_pipeline.png" alt="Certificate-Driven Evolutionary Search pipeline"
+           style="max-height: 190px; width: auto; object-fit: contain; border-radius: 10px;">
+    </div>
+    <p><strong>TL;DR:</strong> Certificate-Driven Evolutionary Search (CDES) turns failed program candidates into reusable restrictions that guide LLM-based search through rejection, backtracking, and targeted repair. Applied to CPU-to-GPU translation of two Geant4 particle-simulation functions, a harness combining formal, numerical, physics, and GPU safety checks yields 13.78× and 23.54× function-level speedups over CPU code, including data conversion and transfers.</p>
+    <p>
+      <a href="https://arxiv.org/abs/2609.34069" target="_blank"
+         style="display: inline-block; padding: 6px 12px; background-color: #1b6ec2; color: white; border-radius: 5px; text-decoration: none; font-size: 0.9rem;">
+         arXiv
+      </a>
+    </p>
+  </div>
+</div>
+
+---
+
+<div class="paper-card" style="display: flex; flex-direction: column; align-items: flex-start; gap: 15px; margin-bottom: 30px; border: 1px solid #ddd; border-radius: 10px; padding: 15px;">
+  <div>
+    <h2>
       <a href="https://arxiv.org/pdf/2405.16661" target="_blank">
         RLSF: Fine-tuning LLMs via Symbolic Feedback
       </a> 
