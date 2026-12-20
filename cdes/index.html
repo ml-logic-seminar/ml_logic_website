@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDES | Certificate-Driven Evolutionary Search | ML4PS 2026</title>
+<meta name="description" content="Celeritas developers and CDES made photon transport 51× faster on the DUNE benchmark. See how Lean proofs, simulation tests and GPU checks guide the search for faster scientific code.">
+<meta name="citation_title" content="Towards Certificate-Driven Software Porting: A Self-Improving Agentic Harness for Scientific Program Optimization">
+<meta name="citation_author" content="Piyush Jha">
+<meta name="citation_author" content="Aishik Ghosh">
+<meta name="citation_author" content="Vijay Ganesh">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.34069">
+<link rel="icon" href="../cdrl/assets/mark.svg">
+<link rel="preload" href="../cdrl/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../cdrl/assets/style.css">
+<link rel="stylesheet" href="cdes.css">
+<script defer src="detector.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to research</a>
+<header><nav class="wrap">
+<a class="brand" href="../scientific_discovery.html"><img alt="" src="../cdrl/assets/mark.svg">AI for Science</a>
+<div class="navlinks"><a href="#celeritas">Celeritas</a><a href="#impact">Impact</a><a href="#method">Method</a><a href="#lean">Lean</a><a href="#geant4">Geant4</a><a href="../cdrl/">CDRL</a></div>
+<a class="textlink" href="https://arxiv.org/abs/2609.34069">arXiv ↗</a>
+</nav></header>
+<main id="main">
+<div class="hero">
+<div class="wrap split">
+<div class="intro">
+<div class="kicker"><strong>ML4PS 2026</strong> Machine Learning and the Physical Sciences</div>
+<h1>CDES</h1>
+<p class="fulltitle">Certificate-Driven Evolutionary Search <span>for Physics Simulation</span></p>
+<p class="lede">Can AI speed up a simulation without changing the physics? On the DUNE benchmark, Celeritas developers and CDES achieved a <b>51× speedup</b> with identical photon step counts and detector images.</p>
+<div class="actions"><a class="button" href="#combined">How we reached 51× ↓</a>
+<a class="textlink" href="#lean">Try the Lean example ↓</a>
+<a class="button outline" href="https://arxiv.org/abs/2609.34069">arXiv ↗</a></div>
+<div class="takeaway">
+<a class="vision" href="#impact">From cancer research to spaceflight <span aria-hidden="true">↓</span></a>
+<p>Faster simulations could help researchers compare more ways to concentrate radiation in a tumor or shield a spacecraft. <a href="#co-scientist">How could an AI co-scientist help?</a></p>
+</div>
+</div>
+<figure class="detector">
+<svg viewBox="0 0 520 440" role="img" aria-label="Illustration of a burst of light inside a detector. A photon reflects off a wall, then reaches a sensor.">
+<defs>
+  <pattern id="mesh" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#629bb0" opacity=".4"/></pattern>
+  <radialGradient id="spark"><stop stop-color="#ffe79c"/><stop offset=".12" stop-color="#ffcb72" stop-opacity=".73"/><stop offset="1" stop-color="#eeb651" stop-opacity="0"/></radialGradient>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 6 3 0 6Z" fill="#ffca69"/></marker>
+</defs>
+<rect width="520" height="440" fill="url(#mesh)"/>
+<g fill="none" stroke="#54979e" stroke-width="1.05">
+<path fill="#206070" fill-opacity=".14" d="M43 128H363V381H43Z"/>
+<path fill="#339abc" fill-opacity=".09" d="M43 128 152 56H472L363 128Z"/>
+<path fill="#178781" fill-opacity=".24" d="M363 128 472 56V309L363 381Z"/>
+<path stroke-dasharray="4 4" d="M152 56V309L43 381M152 309H472"/>
+</g>
+<g id="panels"></g>
+<g id="rays"></g>
+<g stroke="#b9e8e8" stroke-width="1" fill="none">
+<path d="M71 100V33H170"/><path d="M207 246 148 301H79"/><path d="M399 231 447 264H496"/>
+</g>
+<g fill="#c8f4f2" font-family="Plex, monospace" font-size="13"><text x="78" y="24">Detector wall</text><text x="80" y="320">Light source</text><text x="438" y="282">Sensor</text></g>
+<path fill="none" d="M207 246L300 98L399 231" stroke="#ffca69" stroke-width="2.5" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+<g fill="#ffd685"><circle cx="207" cy="246" r="40" fill="url(#spark)"/><circle cx="207" cy="246" r="5"/><circle cx="300" cy="98" r="4"/><circle cx="399" cy="231" r="6"/></g>
+<circle id="photon" r="4.5" fill="#fff9d5" cx="207" cy="246"/>
+<text x="43" y="417" fill="#a4d5da" font-family="Plex, monospace" font-size="12">Optical photon transport | Schematic</text>
+</svg>
+<button type="button" id="motion" aria-label="Pause illustration">Ⅱ</button>
+</figure>
+</div>
+<div class="wrap credits">
+<div class="authors">
+<a href="https://piyush-j.github.io/">Piyush Jha<sup>1</sup></a>
+<a href="https://physics.gatech.edu/user/aishik-ghosh">Aishik Ghosh<sup>1,2</sup></a>
+<a href="https://vganesh1.github.io/">Vijay Ganesh<sup>1</sup></a>
+</div>
+<div class="institutes"><span>¹ Georgia Tech</span><span>² Lawrence Berkeley National Laboratory</span></div>
+</div></div>
+<div class="dark"><div class="wrap numbers">
+<div><b>51×</b><span>Faster photon transport than the February 2026 Celeritas code</span></div>
+<div><b>3 seconds</b><span>To track 67 million photons on one GPU, down from 155 seconds</span></div>
+<div><b>2.05×</b><span>Additional speedup from CDES over the developers’ optimized code</span></div>
+</div></div>
+<section id="celeritas" class="wrap pad">
+<div id="combined">
+<div class="eyebrow">01 / Celeritas | Human + AI</div>
+<h2>How human expertise and AI made photon transport 51× faster</h2>
+<p class="mission">Celeritas simulates particle transport on GPUs. Its developers had already made the DUNE photon benchmark 25× faster. CDES improved the geometry calculations and the way the GPU groups photons, giving a further <b>2.05× speedup</b> over the team’s optimized code.</p>
+<figure class="speed-chart">
+<h3>Speedup over the February 2026 code</h3>
+<div class="benchmark"><span>Developers’ optimized code</span><div><span style="width:49.02%"></span></div><b>25×</b></div>
+<div class="benchmark"><span>+ CDES geometry edits</span><div><span style="width:78.43%"></span></div><b>40×</b></div>
+<div class="benchmark"><span>+ CDES photon loop edits</span><div><span style="width:100%"></span></div><b>51×</b></div>
+<figcaption>Deep Underground Neutrino Experiment (DUNE) optical photon benchmark on one NVIDIA A100. Transport time fell from 155 seconds in February to 6.1 seconds with the developers’ improvements and about 3 seconds with CDES. All bars use the same baseline. Ratios are rounded and exclude setup.</figcaption>
+</figure>
+</div>
+<div class="findings">
+<div><h3>Finding the next boundary</h3>
+<p>At each step, the ORANGE geometry engine locates the photon and finds the next wall. CDES changed one test to read all six faces of a box at once, cutting memory waits. That edit alone improved performance by <b>2.7%</b>.</p>
+<div class="snippet"><span>Original</span><code>x ≥ lo.x &amp;&amp; x ≤ hi.x &amp;&amp; …</code></div>
+<div class="snippet"><span>CDES</span><code>all(x ≥ lo.x, x ≤ hi.x, …)</code></div>
+<p class="note">Pseudocode for the six comparisons. Tests based on rules proved in Lean checked that points on the wall still count as inside.</p></div>
+<div><h3>Keeping GPU threads busy</h3>
+<p>Threads execute in groups. When photons take different paths through the code, some threads wait. CDES grouped photons by depth in the geometry tree, for the largest single gain of <b>26%</b>.</p>
+<p>How can the GPU reorder photons without changing the simulation? Each photon keeps its original identifier, so its random numbers and detector hits stay with it.</p></div>
+</div>
+<p id="independent">In a separate search starting from the February code, CDES also rediscovered <b>six of the developers’ ten optimizations</b>, including their two biggest gains.</p>
+<div class="contributions">
+<h3>From the benchmark to Celeritas</h3>
+<p>The team identified 20 speed improvements and two bugs. A photon crossing exactly at the edge of a search box could miss the next detector volume.</p>
+<p>We submitted <b>5+ PRs</b> to Celeritas.</p>
+</div>
+</section>
+<div class="tint"><section id="impact" class="wrap pad">
+<div class="eyebrow">02 / Why particle transport matters</div>
+<h2>Where does the energy go?</h2>
+<p class="mission">A beam entering a tumor, a photon crossing a detector and a cosmic ray striking a spacecraft all raise the same question. What happens as particles travel through matter?</p>
+<p class="narrow">Geant4 lets researchers simulate those interactions. Each run samples many possible paths. For the same computing budget, faster code can make room for more samples to reduce statistical uncertainty, or more designs to compare.</p>
+<div class="uses">
+<article>
+<svg viewBox="0 0 300 146" role="img" aria-label="Schematic radiation beams converge from different directions on a tumor inside a tissue cross section.">
+<path d="M104 19C143 -6 220 14 246 52S247 129 188 133C133 139 98 128 83 96S73 42 104 19Z" fill="#dbebe9" stroke="#639991"/>
+<path d="M177 20Q217 22 231 50T224 82Q189 69 177 20" fill="#a1cbc3"/>
+<g stroke="#078f87" opacity=".78" fill="#55c6bc" fill-opacity=".27"><path d="M15 52 158 67 158 87 15 75Z"/><path d="M51 8 164 66 151 84 36 26Z"/><path d="M40 128 153 68 169 85 54 144Z"/></g>
+<path d="M145 54Q165 41 178 65T162 99Q140 106 132 84T145 54" fill="#f4bb63" stroke="#996626" stroke-width="2"/>
+<circle cx="155" cy="76" r="5" fill="#fff7d7"/>
+</svg>
+<h3>Cancer research</h3>
+<p>How much radiation reaches a tumor, and how much reaches nearby healthy tissue? Researchers use Geant4 to study how beam geometry and shielding change the dose distribution.</p>
+<a class="textlink" href="../cdrl/#experiment">Try the detector experiment →</a>
+</article>
+<article>
+<svg viewBox="0 0 300 146" role="img" aria-label="Photon paths from a common interaction point reach different sensor panels.">
+<rect x="38" y="12" width="224" height="122" fill="#e5f2f0" stroke="#639991"/>
+<path d="M50 13V134M250 13V134" fill="none" stroke="#13847e" stroke-width="7" stroke-dasharray="14 4"/>
+<g fill="none" stroke="#16877e" stroke-width="1.5"><path d="M50 55 139 81 250 20M50 105 139 81 250 87M50 22 139 81 250 121M50 125 139 81 181 12 250 46M50 71 139 81 200 134 250 98"/></g>
+<path d="M139 81 91 12 50 37" fill="none" stroke="#c58426" stroke-width="3"/><circle cx="139" cy="81" r="6" fill="#efa936"/>
+</svg>
+<h3>Neutrino detectors</h3>
+<p>Charged particles crossing liquid argon produce light. Simulating where it travels helps researchers predict what the sensors in the Deep Underground Neutrino Experiment (DUNE) will see.</p>
+</article>
+<article>
+<svg viewBox="0 0 300 146" role="img" aria-label="Incoming particles interact with layers of spacecraft shielding. Some particles stop and others continue toward the instrument.">
+<g fill="#d7eae8" stroke="#659f99"><path d="M103 9H122V137H103Z"/><path d="M135 9H162V137H135Z"/><path d="M175 9H194V137H175Z"/></g>
+<rect x="235" y="37" width="40" height="72" rx="4" fill="#a2cdc7" stroke="#33766f"/>
+<path d="M241 44H269V102H241Z" fill="#ecf7f6" stroke="#639991"/>
+<g fill="none" stroke="#14847c" stroke-width="2"><path d="M21 12 111 48 156 29M111 48 140 77 205 120M21 107 144 61 182 72M21 137 109 103M21 63 111 85 156 99"/></g>
+<path d="M27 31 108 64 152 47 246 67" fill="none" stroke="#c58426" stroke-width="2.5"/><circle cx="246" cy="67" r="5" fill="#efa936"/>
+</svg>
+<h3>Space radiation</h3>
+<p>Which materials protect a spacecraft’s instruments without adding too much mass? Engineers use Geant4 to compare what gets through different combinations of shielding layers.</p>
+</article>
+</div>
+<p class="note">We benchmarked particle physics workloads. Cancer and space research are applications of Geant4 where faster transport could help. Each would need its own validation.</p>
+</section></div>
+<section id="method" class="wrap pad">
+<div class="eyebrow">03 / Certificate-Driven Evolutionary Search</div>
+<h2>What if a faster rewrite changes the physics?</h2>
+<p class="narrow">A language model proposes edits to a working program. CDES tests and times each version. When an edit fails, CDES records the reason in a certificate and uses it to block or repair future edits that repeat the mistake.</p>
+<figure class="paper-figure" id="workflow">
+<a href="architecture.png" aria-label="Enlarge the CDES overview"><img src="architecture.png" width="1837" height="854" loading="lazy" alt="The navy loop selects a program, edits it and keeps passing versions with their speeds. The gold loop records a failure as a certificate, blocks repeated mistakes and guides the next edit or repair."></a>
+<figcaption>The navy arrows trace the search for faster programs. The gold arrows show how a failed edit can improve the next attempt. Validated rules carry over to later runs. Lean checks selected mathematical and GPU rules, such as processing each input exactly once.</figcaption>
+</figure>
+<div class="checks" id="checks">
+<h3>What the checks caught</h3>
+<div><b>Numerical errors</b><p>Test cases derived from Lean caught a ray calculation that returned NaN (not a number) after dividing by a tiny value.</p></div>
+<div><b>Ties between surfaces</b><p>A faster sort chose the wrong surface when two were equally close. CDES learned to preserve the original choice. In the final geometry check, about 90k rays matched a reference search that tests every volume.</p></div>
+<div><b>Uninitialized memory</b><p>One attempt to regroup photons read unwritten GPU memory 196,558 times. NVIDIA Compute Sanitizer caught it before benchmarking. The final code passed the memory checks and tests withheld from the search.</p></div>
+</div>
+<div id="lean">
+<div class="eyebrow">Interactive example | Geant4 Fermi breakup</div>
+<h2>Why does a simulation divide zero by zero?</h2>
+<p class="mission">A simulator needs to convert the motion of nuclear fragments into the lab frame. At zero relative speed, one term in that calculation becomes 0/0. A small algebraic change removes the problem.</p>
+<div class="lean-grid">
+<div class="calculator">
+<div class="switch" role="group" aria-label="Relative speed" id="speeds">
+<button type="button" aria-pressed="true" data-beta="0">At rest</button><button type="button" aria-pressed="false" data-beta="0.6">0.6c</button><button type="button" aria-pressed="false" data-beta="0.9">0.9c</button>
+</div>
+<p class="parameters">β = v/c = <span id="beta">0</span> <span aria-hidden="true">|</span> γ = <span id="gamma">1</span></p>
+<div aria-live="polite" aria-atomic="true" id="verdict">
+<div class="formula"><span>Original</span><span class="fraction"><span>γ − 1</span><span>β²</span></span><b id="original">0/0</b></div>
+<div class="formula"><span>Rewrite</span><span class="fraction"><span>γ²</span><span>γ + 1</span></span><b id="rewrite">½</b></div>
+<p id="reason">At rest, the original returns NaN. The rewrite returns ½, the limit as the speed approaches zero.</p>
+</div>
+</div>
+<div class="lean-proof">
+<h3>What Lean proves</h3>
+<p>Lean proves that the two formulas agree for nonzero speeds. The assumption <code>hb</code> excludes the division by zero.</p>
+<pre><code><span class="keyword">theorem</span> jax_rationalized_coefficient
+    (gamma beta2 : ℝ) (hg : gamma + 1 ≠ 0)
+    (hb : beta2 ≠ 0)
+    (relation : gamma ^ 2 * (1 - beta2) = 1) :
+    (gamma - 1) / beta2 = gamma ^ 2 / (gamma + 1) := <span class="keyword">by</span>
+  <span class="tactic">field_simp</span>
+  <span class="tactic">nlinarith</span></code></pre>
+</div>
+</div>
+<p class="note">β is the speed between the two frames as a fraction of the speed of light. The Lorentz factor is γ = 1/√(1 − β²). In the proof, <code>beta2</code> means β². The theorem covers the algebraic identity. Numerical tests check the floating-point implementation.</p>
+</div>
+</section>
+<div class="tint"><section class="wrap pad" id="geant4">
+<div class="eyebrow">04 / Geant4 | Software porting study</div>
+<h2>Moving two physics calculations to the GPU</h2>
+<p class="narrow">We used CDES to translate two Geant4 functions from C++ to CUDA. Compton scattering determines how a photon and electron share energy and change direction. Fermi breakup assigns energy and motion to fragments of a nucleus.</p>
+<table>
+<thead><tr><th>Function</th><th>CPU</th><th>GPU</th><th>Speedup</th></tr></thead>
+<tbody><tr><th>Compton</th><td>30.162 ms</td><td>2.189 ms</td><td><b>13.78×</b></td></tr>
+<tr><th>Fermi</th><td>340.090 ms</td><td>14.447 ms</td><td><b>23.54×</b></td></tr></tbody>
+</table>
+<p class="note">Standalone functions, about 250,000 inputs, 10 GB partition of an NVIDIA H100. GPU time includes data conversion, transfers and computation with preallocated buffers. CPU time includes allocation. These ratios apply to the two functions only.</p>
+<div class="columns">
+<h3>Did remembering failures help?</h3>
+<div><p>With the same correctness checks in both searches, the fraction of proposals that compiled and passed rose from <b>55% to 90%</b> with certificate feedback. The fraction that also improved throughput by more than 10% rose from <b>50% to 80%</b>.</p>
+<p>In a separate GPU comparison on Compton scattering, the CDES implementation processed <b>14.9% more inputs per second</b> than the Celeritas implementation.</p></div>
+</div>
+<div class="columns ongoing" id="extension">
+<div><div class="eyebrow">Ongoing research</div><h3>How well does CDES generalize?</h3></div>
+<div><p>We’re expanding the study from <b>2 to 56 Geant4 functions</b> to see where certificate feedback makes the biggest difference. We’re comparing nine search methods under the same correctness checks on AMD and Intel CPUs and NVIDIA A100 GPUs.</p>
+<p>In an early comparison on Fermi breakup, CDES achieved the largest speedup among the seven methods tested on an A100. The methods timed slightly different parts of the calculation.</p></div>
+</div>
+</section></div>
+<div class="dark"><section id="co-scientist" class="wrap pad">
+<div class="eyebrow">05 / Toward an AI co-scientist</div>
+<h2>Which experiments become possible when the simulator gets faster?</h2>
+<p class="mission">Suppose researchers have enough computing time to test one design for an experiment. Could an AI co-scientist speed up the simulation enough to explore many designs, then find one that reveals an effect no one has seen before?</p>
+<div class="mission-detail"><div>
+<h3>How would we know it worked?</h3>
+<p>Our companion project <a class="textlink" href="../cdrl/">CDRL</a> searches for theories. CDES improves simulation code. The long-term goal is a discovery that independent researchers can verify. They should be able to inspect every assumption, reproduce the prediction and test it in their own lab.</p>
+<a class="textlink" href="../cdrl/#co-scientist">Explore the research vision →</a>
+</div><div>
+<h3>Where should we measure radiation dose?</h3>
+<p>In cancer research, scientists use Geant4 to simulate radiation beams in a water tank. Models that agree at the center of a beam can disagree near its edge. Could an AI co-scientist identify the most informative place to put a detector?</p>
+<a class="textlink" href="../cdrl/#experiment">Move the detector and compare predictions →</a>
+</div></div>
+</section></div>
+<section id="paper" class="wrap pad columns">
+<div><div class="eyebrow">06 / ML4PS 2026</div><h2>Paper</h2><p>Machine Learning and the Physical Sciences</p></div>
+<div><h3>Towards Certificate-Driven Software Porting: A Self-Improving Agentic Harness for Scientific Program Optimization</h3>
+<p>Piyush Jha, Aishik Ghosh and Vijay Ganesh</p>
+<div class="actions"><a class="button" href="https://arxiv.org/abs/2609.34069">arXiv ↗</a></div></div>
+</section>
+</main>
+<footer class="wrap"><a href="../scientific_discovery.html">← AI for Scientific Discovery</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

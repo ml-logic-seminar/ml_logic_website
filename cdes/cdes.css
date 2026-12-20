@@ -1,0 +1,138 @@
+.split{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:5%;padding:clamp(32px,3.5vw,56px) 0}
+.intro .actions{gap:10px 14px}
+.intro .actions .textlink{font-size:14px;padding:8px 0}
+.intro h1{font-size:clamp(86px,9vw,122px);margin:16px 0 12px}
+.intro .takeaway,.intro .actions{margin-top:22px}
+.detector{margin:0;background:#0b2d40;border-radius:8px;position:relative;overflow:hidden}
+.detector svg{display:block;width:100%;height:auto}
+.detector #motion{color:white;right:3%;bottom:3%;border-color:#6a969c;background:#0b2d40}
+.detector #motion:hover{background:#1e505d}
+.fulltitle span{display:block}
+h2{max-width:875px}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin:38px 0 23px}
+.uses svg{display:block;width:100%;max-width:310px;margin:auto}
+.uses h3{font-size:clamp(21px,2vw,28px);margin:26px 0 12px}
+.uses p,.uses a{font-size:16px}
+.uses a{display:inline-block;line-height:1.4}
+.lede b{color:var(--teal);white-space:nowrap}
+#combined{scroll-margin-top:32px}
+#workflow{max-width:890px;margin:35px auto 0}
+#workflow img{height:auto}
+#independent{font-size:15px;max-width:945px;margin:24px 0;color:var(--body)}
+#impact .note{border-top:1px solid var(--line);padding-top:14px;max-width:100%}
+.speed-chart{background:white;border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.5vw,32px);margin:28px 0 36px}
+.speed-chart h3{font-size:clamp(22px,2.2vw,30px);margin-top:0}
+.benchmark{display:grid;grid-template-columns:245px minmax(0,1fr) 70px;gap:3%;align-items:center;margin:20px 0}
+.benchmark>div{background:#eff5f5;border-radius:3px}
+.benchmark>span{font-weight:550;font-size:16px}
+.benchmark div span{display:block;border-radius:3px;min-width:2px;height:22px;background:#819da9}
+.benchmark:nth-of-type(2) div span{background:#123c59}
+.benchmark:last-of-type div span{background:#bc9b49}
+.benchmark:last-of-type b{color:#806111;font-weight:650}
+.benchmark b{font:500 21px var(--mono);text-align:right}
+.speed-chart figcaption{padding-top:18px;border-top:1px solid var(--line)}
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-bottom:20px}
+.findings h3{font-size:clamp(21px,2vw,27px);margin:0 0 12px}
+.findings p{font-size:16px}
+.snippet{display:grid;grid-template-columns:85px 1fr;gap:8px;align-items:center;padding:9px 13px;background:var(--pale);font-size:14px;font-weight:600}
+.snippet+.snippet{margin:4px 0 9px;background:#e0f2ed;color:#00685f}
+.snippet code{font:500 clamp(12px,1.15vw,15px) var(--mono);overflow-wrap:anywhere}
+.findings .note{font-size:14px}
+.contributions,.checks,.ongoing{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.contributions{display:grid;grid-template-columns:1.1fr 1.7fr 1.2fr;gap:4%;align-items:start}
+.contributions h3,.contributions p{margin:0}
+.contributions p,.checks p{font-size:16px}
+.contributions b{color:var(--teal)}
+.checks{margin-top:48px}
+.checks h3{margin:0 0 20px}
+.checks>div{display:grid;grid-template-columns:26% minmax(0,1fr);gap:4%;border-top:1px solid var(--line);padding:18px 0}
+.checks>div b{font-size:17px;line-height:1.4}
+.checks p{max-width:730px}
+#lean{margin-top:30px;padding-top:32px;border-top:1px solid var(--line)}
+#lean .mission{max-width:940px;font-size:clamp(17px,1.45vw,20px)}
+.lean-grid{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0, 1.12fr);gap:4%;margin:32px 0 20px;align-items:stretch}
+.calculator{background:var(--pale);border:1px solid var(--line);border-radius:7px;padding:clamp(18px,2.2vw,30px)}
+.calculator .switch{max-width:100%;margin:0 auto}
+.calculator .switch button{min-width:70px;font-size:15px}
+.calculator .parameters{display:flex;justify-content:center;gap:7px;font:500 14px/1.5 var(--mono);margin:19px auto}
+.calculator .parameters span[aria-hidden]{color:#74909b;margin:0 4px}
+.formula{display:grid;grid-template-columns:1fr 1.05fr 1.2fr;align-items:center;padding:13px 0;border-top:1px solid #bfd4d5;font-weight:600;font-size:16px;color:var(--ink)}
+.fraction{display:grid;justify-self:center;text-align:center;font:500 20px/1.4 var(--mono)}
+.fraction span:first-child{border-bottom:1.5px solid;padding:0 9px}
+.formula b{justify-self:end;font:500 clamp(17px,1.5vw,21px)/1.4 var(--mono);color:var(--teal)}
+#verdict[data-rest=true] #original{color:#9c4619}
+#verdict[data-rest=true] .formula b{font-size:24px}
+#reason{font-size:15px;line-height:1.48;min-height:4.44em;padding-top:12px;border-top:1px solid #bfd4d5}
+.lean-proof{display:flex;flex-direction:column;min-width:0}
+.lean-proof h3{margin:0 0 12px}
+.lean-proof p{font-size:16px}
+.lean-proof pre{display:flex;align-items:center;flex:1;margin:0;background:var(--ink);border-radius:7px;padding:clamp(15px,1.9vw,25px);color:#e8f2f6;font:500 clamp(12px,1.06vw,14px)/1.8 var(--mono);overflow-x:auto}
+.lean-proof pre code{font:inherit;white-space:pre}
+.lean-proof .keyword{color:var(--light)}
+.lean-proof .tactic{color:#ffce80}
+#lean .note{max-width:970px}
+#lean .note code{font-family:var(--mono)}
+#geant4 table{margin:34px 0 15px;table-layout:fixed;font-size:16px;font-variant-numeric:tabular-nums}
+#geant4 table td,#geant4 table th:not(:first-child){text-align:right}
+#geant4 td b{color:#00685f}
+#geant4 .columns{margin-top:45px}
+#paper h3{font-size:clamp(21px,2vw,28px);line-height:1.23}
+#paper p{font-size:16px}
+@media(max-width:940px){
+ .split{grid-template-columns:1fr;gap:32px}
+ .detector{max-width:510px;margin:auto;width:100%}
+ .intro .lede,.takeaway{max-width:700px}
+ .lean-grid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+ .lean-proof pre{font-size:clamp(12px,2vw,14px)}
+ .calculator{padding:18px 6%}
+ .calculator .parameters{margin:12px auto}
+ .formula{padding:9px 0}
+ #lean h2{margin-bottom:18px}
+ .lean-proof pre{line-height:1.6}
+ #lean{padding-top:22px}
+ #reason{min-height:3.8em}
+ .contributions{grid-template-columns:1fr 1fr;gap:14px 30px}
+ .contributions h3{grid-column:1/-1}
+ .snippet{grid-template-columns:64px 1fr;padding:8px}
+ .uses{gap:3%}
+}
+@media(max-width:760px){
+ .findings,.contributions{grid-template-columns:minmax(0,1fr);gap:18px}
+ .checks>div{grid-template-columns:1fr;gap:8px}
+ .checks h3{font-size:26px}
+ .checks>div b{color:var(--teal)}
+ .lean-proof pre{font-size:clamp(11px,1.95vw,13px)}
+ .uses article a{grid-column:2}
+ .uses{grid-template-columns:minmax(0,1fr);gap:24px}
+ .uses article{display:grid;grid-template-columns:35% 1fr;column-gap:24px;align-items:center}
+ .uses svg{grid-row:1/3}
+ .uses h3{margin:0 0 9px}
+ .benchmark{grid-template-columns:1fr auto;gap:7px}
+ .benchmark div{grid-column:1/-1;grid-row:2}
+ .benchmark b{font-size:18px}
+ .benchmark>span{font-size:15px}
+ #geant4 table{font-size:14px}
+}
+@media(max-width:540px){
+ .uses article{display:block}
+ .uses svg{max-width:260px;margin:0 auto 16px}
+ .uses h3{margin:0 0 10px}
+ .uses{gap:32px}
+ .kicker{line-height:1.4}
+ .numbers div{grid-template-columns:115px 1fr}
+ .numbers b{font-size:28px}
+ #geant4 table{font-size:13px}
+ #geant4 td,#geant4 th{padding:9px 1px}
+ .calculator{padding:15px 12px}
+ .calculator .switch button{padding-inline:9px;min-width:60px}
+ .calculator .parameters{gap:4px;font-size:12px}
+ .formula{font-size:14px}
+ .fraction{font-size:17px}
+ .formula b{font-size:15px}
+ .intro .actions .textlink{order:3;font-size:14px}
+ .lean-proof pre{padding:14px 12px}
+ .lean-proof pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+ .numbers div:nth-child(2) b{font-size:19px;letter-spacing:-.045em}
+ #reason{min-height:5.1em}
+ .detector #motion{width:28px;height:28px;font-size:12px}
+}

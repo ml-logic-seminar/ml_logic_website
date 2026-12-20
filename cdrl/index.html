@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDRL | Certification-Driven Reinforcement Learning | ICLR 2027</title>
+<meta name="description" content="CDRL combines AlphaZero-style planning with conflict-driven clause learning to find neutrino theories. Explore the search and our work toward an AI co-scientist.">
+<meta name="citation_title" content="CDRL: Certification-Driven Reinforcement Learning for Neutrino Flavor Model Discovery">
+<meta name="citation_author" content="Piyush Jha"><meta name="citation_author" content="Jake Rudolph">
+<meta name="citation_author" content="Victoria Knapp-Pérez"><meta name="citation_author" content="Max Fieg">
+<meta name="citation_author" content="Aishik Ghosh"><meta name="citation_author" content="Vijay Ganesh">
+<meta name="citation_conference_title" content="International Conference on Learning Representations">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.20686">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/field.js"></script>
+<script defer src="trees.js"></script>
+<script defer src="explore.js"></script>
+<script defer src="experiment.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to research</a>
+<header><nav class="wrap">
+<a class="brand" href="../scientific_discovery.html"><img alt="" src="assets/mark.svg">AI for Science</a>
+<div class="navlinks"><a href="#explore">Search trees</a><a href="#algorithm">Algorithm</a><a href="#results">Results</a><a href="#models">Models</a><a href="#knowledge">Rules</a><a href="#cite">Cite</a></div>
+<a class="textlink" href="https://arxiv.org/abs/2608.20686">arXiv ↗</a>
+</nav></header>
+<main id="main">
+<div class="hero"><div class="wrap split">
+<div class="intro">
+<div class="kicker venues">
+<strong>ICLR 2027</strong>
+<span class="workshop">Presented at <b>CERN</b> <small>(IML 2026)</small></span>
+</div>
+<h1>CDRL</h1>
+<p class="fulltitle">Certification-Driven Reinforcement Learning for <span>Neutrino Flavor Model Discovery</span></p>
+<p class="lede">Can one failed test rule out an entire branch of the search tree? CDRL combines AlphaZero-style planning with conflict-driven clause learning (CDCL) to skip theories that share a proven flaw.</p>
+<div class="actions"><a class="button" href="#explore"><span aria-hidden="true">▷</span> Compare searches</a>
+<a class="button outline" href="https://arxiv.org/abs/2608.20686">arXiv ↗</a>
+<span class="release">Code available soon</span></div>
+<div class="takeaway">
+<a class="vision" href="#co-scientist">Toward an AI co-scientist <span aria-hidden="true">↓</span></a>
+<p>Could AI design the experiment that overturns its own best theory? We want to combine CDRL’s search with faster simulations from <a href="../cdes/">CDES</a> to tackle questions from particle physics to <a href="../cdes/#impact">cancer research</a>.</p>
+</div>
+</div>
+<div class="art"><canvas id="field" role="img" aria-label="An artistic interpretation of particle tracks with the three neutrino flavors"></canvas><button id="motion" aria-label="Pause illustration">Ⅱ</button></div>
+</div>
+<div class="wrap credits">
+<div class="authors">
+<a href="https://piyush-j.github.io/">Piyush Jha<sup>1</sup></a>
+<a href="https://www.linkedin.com/in/jake-rudolph-002aa651">Jake Rudolph<sup>2</sup></a>
+<a href="https://victoria-kp.github.io/">Victoria Knapp-Pérez<sup>2,5</sup></a>
+<a href="https://inspirehep.net/authors/1926153">Max Fieg<sup>3</sup></a>
+<a href="https://physics.gatech.edu/user/aishik-ghosh">Aishik Ghosh<sup>1,4</sup></a>
+<a href="https://vganesh1.github.io/">Vijay Ganesh<sup>1</sup></a>
+</div>
+<div class="institutes"><span>¹ Georgia Tech</span><span>² UC Irvine</span><span>³ Fermilab</span><span>⁴ Lawrence Berkeley National Laboratory</span><span>⁵ Halluminate</span></div>
+</div></div>
+<div class="dark"><div class="wrap numbers">
+<div><b>10<sup>26</sup>+</b><span>Possible models in the search space</span></div>
+<div><b>6.33×</b><span>Discovery rate vs. published AMBer in A₄ × ℤ<sub>N</sub></span></div>
+<div><b>98%</b><span>Approximate share of runtime spent evaluating candidates</span></div>
+</div></div>
+<section id="method" class="wrap pad">
+<div class="eyebrow">01 / Motivation</div>
+<div class="columns"><h2>Why pay for the same failure twice?</h2>
+<div><p>Evaluating candidates accounts for about 98% of the runtime in our experiments. An agent can spend much of that time testing variations on a design whose first few choices already made it impossible.</p>
+<p><b>AlphaZero</b> gives us a way to choose promising moves. A policy and value network guides Monte Carlo tree search (MCTS). <b>CDCL</b> gives Boolean satisfiability (SAT) solvers a way to remember which choices cannot coexist.</p>
+<p>Alongside a reward, a scientific verifier can return a <b>certificate</b> that justifies ruling out a pattern. A SAT solver enforces the resulting clause at every search node, even on branches the network has never seen.</p></div>
+</div>
+</section>
+<div class="tint"><section id="explore" class="wrap pad">
+<div class="fig-head">
+  <div><div class="eyebrow">02 / Interactive figure</div><h2>Search tree pruning</h2></div>
+  <div class="switch" id="examples" role="group" aria-label="Example">
+    <button aria-pressed="false" data-demo="puzzle">Number puzzle</button>
+    <button aria-pressed="true" data-demo="physics">Neutrino model</button>
+  </div>
+</div>
+<p id="scopeIntro">Try one candidate for each symmetry from ℤ₂ to ℤ₁₀. Can a single failure in ℤ₆ rule out all nine?</p>
+<div class="lab" id="lab">
+  <div class="trees">
+    <section class="pane" aria-labelledby="baseline-title">
+      <h3 id="baseline-title">Without certificates</h3>
+      <div class="diagram" id="baseline"></div>
+      <div class="tally" id="plain-count"></div>
+    </section>
+    <section class="pane" aria-labelledby="guided-title">
+      <h3 id="guided-title">With certificates</h3>
+      <div class="diagram" id="guided"></div>
+      <div class="tally" id="guided-count"></div>
+    </section>
+  </div>
+  <div class="story" aria-live="polite" aria-atomic="true">
+    <strong id="stepTitle"></strong><span id="description"></span>
+  </div>
+  <div class="controls">
+    <button class="button" id="play">▶ Play</button>
+    <button id="prev" aria-label="Previous step" title="Previous step">←</button>
+    <input type="range" min="0" value="0" aria-label="Search step" id="seek">
+    <button id="next" aria-label="Next step" title="Next step">→</button>
+    <span id="step"></span>
+    <button id="reset" aria-label="Reset demo" title="Reset demo">↺</button>
+    <select id="speed" aria-label="Playback speed">
+      <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+  </div>
+</div>
+<div class="legend"><span><b>●</b> Search path</span><span><b>×</b> Failed test</span><span><b>∕</b> Pruned</span><span id="successKey"><b>✓</b> Passed</span></div>
+<noscript>A rank certificate learned in ℤ₆ excludes the same pattern for every charge assignment in ℤ₂ through ℤ₁₀. Enable JavaScript to compare both search trees.</noscript>
+<p class="note" id="demoNote"></p>
+<details id="scale"><summary>How many charge assignments can one certificate cover?</summary>
+<p>Suppose a pattern has 12 independent charge choices. Each charge has N possible values under ℤ<sub>N</sub>, giving N<sup>12</sup> assignments. At N = 10 alone, that is <b>one trillion</b>.</p>
+<p>For example, let the three lepton doublets form one triplet and the three right-handed neutrinos another. Each triplet shares one charge. Add three charged lepton singlets, two Higgs fields and five flavons. That gives 2 + 3 + 2 + 5 = 12 independent choices.</p>
+<p class="note">Across all nine groups the raw count is 2<sup>12</sup> + 3<sup>12</sup> + … + 10<sup>12</sup> ≈ 1.37 trillion. This example counts assignments before symmetry reduction or other constraints. The number of evaluations actually saved depends on which candidates the search would have tried.</p>
+</details>
+</section></div>
+<section id="algorithm" class="wrap pad">
+<div class="eyebrow">03 / Algorithm</div>
+<div class="columns">
+<h2>One evaluation, two ways to learn</h2>
+<div><p>The reward updates the tree and trains the network. A certificate can restrict the next search before the network trains again.</p>
+<p>Suppose a verifier proves that choices <b>A</b> and <b>B</b> together force failure. CDRL stores the clause <b>¬A ∨ ¬B</b>. Once the agent chooses A, Boolean constraint propagation rules out B. Either choice alone is still possible. A low reward on its own cannot justify this step.</p></div>
+</div>
+<figure class="paper-figure">
+<a href="assets/architecture.png" aria-label="Enlarge the CDRL architecture"><img loading="lazy" src="assets/architecture.png" width="2048" height="708" alt="A network proposes moves, a SAT solver masks them, and MCTS completes the model. Rewards train the network. The certificate analyzer adds clauses to the shared database."></a>
+<figcaption>In CDCL, the solver analyzes a conflict in a Boolean formula. Here the explanation comes from an external domain check. Search workers share the learned clauses and training examples.</figcaption>
+</figure>
+<div class="algo-grid">
+<div>
+<h3>The search loop</h3>
+<pre class="algorithm"><span>K</span> ← known constraints
+found ← ∅
+<b>for</b> each episode
+  h ← empty hypothesis
+  <b>while</b> h is incomplete
+    a ← MCTS(h, network, K)
+    h ← extend(h, a)
+  status, reward, σ ← verify(h)
+  save trajectory and reward for replay
+  <b>if</b> valid, add h to found
+  <b>if</b> σ exists
+    K ← K ∪ {analyze(σ)}
+    share new clause with workers
+  periodically train network from replay
+<b>return</b> found</pre>
+<p class="note">At each MCTS node, propagation masks conflicting moves. The remaining policy probabilities guide PUCT, the tree’s rule for balancing exploration and expected value.</p>
+</div>
+<div>
+<h3>What can a certificate prove?</h3>
+<dl class="certificates">
+<dt>Insufficient rank</dt>
+<dd>Remove all cyclic charge restrictions and check the mass matrix again. If it still lacks enough independent rows, adding restrictions cannot supply the missing terms. Every charge assignment for those representations and vacuum alignments fails across ℤ₂ through ℤ₁₀.</dd>
+<dt>Reducible charges</dt>
+<dd>In ℤ₆, the charges [2, 4, 6] share a factor of two with the group order. Dividing through gives the same selection rules as [1, 2, 3] in ℤ₃.</dd>
+<dt>Charge negation</dt>
+<dd>Negating all three charges modulo six gives [4, 2, 6]. The same interactions are allowed. In both symmetry cases CDRL keeps a representative of each equivalence class.</dd>
+</dl>
+</div>
+</div>
+<details><summary>Training, parallel search and clause sharing</summary>
+<p>The policy and value network uses two fully connected layers with 512 and 256 units. With 150 MCTS simulations per move, the policy learns from visit counts and the value head predicts the normalized terminal reward.</p>
+<p>Thirty-two parallel searches share replay data, cached physics evaluations and a database that grows to roughly 3 to 4 million clauses. Workers import new clauses before starting another episode. PySAT handles propagation and PyTorch trains the network.</p>
+</details>
+</section>
+<div class="dark"><section class="wrap pad columns">
+<div><div class="eyebrow">04 / The test case</div><h2>Why do neutrinos change flavor?</h2></div>
+<div><p>A neutrino produced as a muon neutrino can arrive at a detector as an electron neutrino. These oscillations tell us that neutrinos have different masses. What symmetry could explain the observed masses and mixing?</p>
+<p>Each move assigns part of a theory, such as a field’s symmetry representation or charge. The verifier builds mass matrices with Model2Mass, then uses flavorpy to fit the free parameters to NuFit 5.3 measurements.</p>
+<p>We count a discovery when the model passes the structural checks and fits the data with <b>χ² ≤ 10</b> and <b>at most seven free parameters</b>. Many different theories can pass.</p></div>
+</section></div>
+<section id="results" class="wrap pad">
+<div class="eyebrow">05 / Results</div>
+<h2>How many evaluations lead to a discovery?</h2>
+<p class="narrow">AMBer, an earlier reinforcement learning agent, refines models using scalar rewards. CDRL found more distinct models in each of three search spaces using <b>one quarter of AMBer’s published evaluation budget</b>. The largest gain in discovery rate came when the agent could choose the cyclic symmetry ℤ<sub>N</sub> with N from 2 to 10.</p>
+<div class="chartHead">
+<div class="switch" id="spaces" role="group" aria-label="Theory space">
+<button aria-pressed="false">A₄ × ℤ₄</button><button aria-pressed="true">A₄ × ℤ<sub>N</sub></button><button aria-pressed="false">T₁₉ × ℤ₄</button>
+</div>
+<label>Measure <select id="metric"><option>Neutrino discovery rate</option><option>Structurally valid rate</option></select></label>
+</div>
+<div class="plot"><div id="bars"></div><aside aria-live="polite"><b id="multiple">6.33×</b><span id="comparison"></span></aside></div>
+<p class="note">The denominator is the number of evaluated candidates. A structurally valid model passes the rank checks with fewer than 50 parameters. Discovery also requires the stricter fit and complexity cuts. Error terms show one standard deviation across four runs. The matched rerun uses CDRL’s evaluation budget.</p>
+<details><summary>Compare the components of CDRL</summary><div id="ablations"></div><p class="note">Each variant uses the same evaluation budget. The sharing ablation disables both shared clauses and shared replay. Values are rounded percentages.</p></details>
+<details><summary>Model counts and evaluation budgets for the best runs</summary>
+<table><thead><tr><th>Space</th><th>CDRL</th><th>AMBer</th><th>CDRL / AMBer evaluations</th></tr></thead>
+<tbody><tr><th>A₄ × ℤ₄</th><td>1,090</td><td>683</td><td>1M / 4M</td></tr>
+<tr><th>A₄ × ℤ<sub>N</sub></th><td>2,343</td><td>1,394</td><td>1M / 4M</td></tr>
+<tr><th>T₁₉ × ℤ₄</th><td>7,019</td><td>6,439</td><td>6M / 24M</td></tr></tbody></table>
+<p class="note">Counts of inequivalent models after filtering for normal ordering, from each method’s best run. The chart above reports rates across evaluations.</p>
+</details>
+<details><summary>How many parameters did each search need?</summary>
+<figure class="paper-figure">
+<a href="model-fits.png" aria-label="Enlarge the fit heatmaps"><img class="heat" src="model-fits.png" width="1650" height="1546" loading="lazy" alt="AMBer and CDRL both reach five parameters in the two A₄ spaces and four in T₁₉. The distribution of fit values varies with parameter count."></a>
+<figcaption>Each colored bin counts candidates. Read down the vertical axis to find models with fewer parameters. Both methods reach five parameters in the two A₄ searches and four in T₁₉ × ℤ₄. The horizontal axis shows χ² on a logarithmic scale.</figcaption>
+</figure></details>
+<div class="subhead"><h3>What changes when we turn off certificates?</h3>
+<p class="narrow">Keep the neural network, MCTS and evaluation budget fixed. In A₄ × ℤ<sub>N</sub>, the discovery rate falls from <b>0.19% to 0.03%</b>. Rank certificates alone reach 0.13%, while symmetry certificates alone reach 0.05%.</p></div>
+<figure class="paper-figure">
+<a href="assets/comparisons.png" aria-label="Enlarge the matched comparisons"><img loading="lazy" src="assets/comparisons.png" width="2048" height="690" alt="Four panels compare valid and discovery rates for matched PPO, PPO with certificates, search without certificates and CDRL, then isolate rank and symmetry clauses. The full system leads in all three spaces."></a>
+<figcaption>The left panels compare methods on the same hardware, with the same evaluation cache, workers and per-run budget. The right panels isolate rank and symmetry clauses. Error bars show one standard deviation over four runs. The 6.33× headline compares against published AMBer.</figcaption>
+</figure>
+</section>
+<div class="tint"><section id="diversity" class="wrap pad">
+<div class="eyebrow">06 / ℤ<sub>N</sub> diversity</div>
+<div class="columns"><h2>Which symmetries did the search explore?</h2>
+<div><p>AMBer found most of its candidates at N = 5. CDRL spread its discoveries across several choices of N. That gives physicists a wider range of starting points when they ask which theories make different predictions.</p>
+<p>The histograms group models by the symmetry assigned during construction. Some assignments reduce to a smaller symmetry. The distribution measures coverage of the original choices of N.</p></div></div>
+<figure class="paper-figure">
+<a href="assets/symmetries.png" aria-label="Enlarge the symmetry distributions"><img loading="lazy" width="1950" height="780" src="assets/symmetries.png" alt="CDRL finds hundreds of models at each N from 4 to 9. AMBer has a single dominant peak at N equals 5."></a>
+<figcaption>Assigned ℤ<sub>N</sub> in the A₄ × ℤ<sub>N</sub> search. The vertical scales differ. Compare where the counts concentrate within each panel.</figcaption>
+</figure>
+</section></div>
+<section id="models" class="wrap pad">
+<div class="eyebrow">07 / Four-parameter models</div>
+<h2>Four numbers to fit seven measurements</h2>
+<p class="narrow">Of the 7,019 T₁₉ × ℤ₄ models in CDRL’s best run, <b>11 use just four free parameters</b>. All eleven satisfy the study’s fit criterion of χ² ≤ 10.</p>
+<p class="narrow">Once the search fixes the field representations, charges and vacuum alignments, each of these models has four adjustable coefficients in its mass matrices. One coefficient can affect several predictions. The same four values must fit all seven measurements together.</p>
+<details class="observables"><summary>Which seven measurements?</summary>
+<ul><li>Two charged lepton mass ratios, m<sub>e</sub>/m<sub>μ</sub> and m<sub>μ</sub>/m<sub>τ</sub></li>
+<li>Three mixing angles, expressed as sin²θ₁₂, sin²θ₁₃ and sin²θ₂₃</li>
+<li>The CP phase δ<sub>CP</sub> divided by π</li>
+<li>The ratio of the solar and atmospheric mass-squared splittings</li></ul>
+<p>Two theories can pass these checks and still predict different outcomes in future experiments. That is why we compare their structure here.</p>
+</details>
+<div class="models">
+<article class="specimen">
+<label for="left-model">Compare</label><select id="left-model" aria-label="Left four-parameter model"></select>
+<div class="assignments" id="left-data" aria-live="polite"></div>
+</article>
+<article class="specimen">
+<label for="right-model">With</label><select id="right-model" aria-label="Right four-parameter model"></select>
+<div class="assignments" id="right-data" aria-live="polite"></div>
+</article>
+</div>
+<p class="note">The α values are the four fitted coefficients, rounded to four significant figures. Their labels are local to each model. Model numbers follow the dataset order.</p>
+<p class="note">L and N each represent a triplet. When E₁, E₂ and E₃ form one triplet, their rows repeat its shared representation and charge. The six φ fields are flavons. Their vacuum expectation values (VEVs) specify the alignments shown here, with ω = exp(2πi/3). The search assumes these alignments can be realized. A charge of 4 denotes 0 modulo 4. A bar over a representation denotes its complex conjugate.</p>
+
+</section>
+<div class="tint"><section id="knowledge" class="wrap pad">
+<div class="eyebrow">08 / Search knowledge discovery</div>
+<h2>What did the agent learn to prefer?</h2>
+<p class="narrow">We trained shallow decision trees to predict the agent’s next move from the choices it had already made. The trees yielded <b>40 if-then rules</b>. Two examples show how a pattern can be useful even when its physical meaning is unclear.</p>
+<div class="rule-pair">
+<figure>
+<div class="eyebrow">A₄ × ℤ₄</div>
+<h3>Which charge for E₂?</h3>
+<svg class="rule-tree" viewBox="0 0 420 240" role="img" aria-label="Charge of E₂. If the E₁ charge is 3, favor 3. If it is 1, favor 1. Otherwise favor 2.">
+<g class="stems"><path d="M194 49 L78 111 M226 49 L283 111 M265 147 L211 202 M297 147 L354 202"/></g>
+<g class="answers">
+<text x="109" y="79">Yes</text><text x="276" y="79">No</text>
+<text x="215" y="176">Yes</text><text x="351" y="176">No</text>
+</g>
+<g class="test" transform="translate(210 31)"><rect x="-83" y="-19" width="166" height="38" rx="19"/><text y="6">E₁ charge = 3?</text></g>
+<g class="test" transform="translate(282 129)"><rect x="-83" y="-19" width="166" height="38" rx="19"/><text y="6">E₁ charge = 1?</text></g>
+<g class="leaf" transform="translate(78 129)"><rect x="-57" y="-19" width="114" height="38" rx="5"/><text y="6">E₂ = 3</text></g>
+<g class="leaf" transform="translate(211 219)"><rect x="-57" y="-19" width="114" height="38" rx="5"/><text y="6">E₂ = 1</text></g>
+<g class="leaf" transform="translate(354 219)"><rect x="-57" y="-19" width="114" height="38" rx="5"/><text y="6">E₂ = 2</text></g>
+</svg>
+<figcaption>The tree matches E₂ to E₁ for charges 1, 2 and 3. When E₁ has charge 4, it favors 2 instead. The rule never recommends 4 for E₂, but the search can still choose it.</figcaption>
+</figure>
+<figure>
+<div class="eyebrow">A₄ × ℤ<sub>N</sub></div>
+<h3>Which representation for H<sub>u</sub>?</h3>
+<svg class="rule-tree" viewBox="0 0 420 240" role="img" aria-label="Representation of the up-type Higgs. If E₃ is 1 double prime or 1, favor 1 prime. Otherwise favor 1 double prime.">
+<g class="stems"><path d="M194 49 L78 111 M226 49 L283 111 M265 147 L211 202 M297 147 L354 202"/></g>
+<g class="answers">
+<text x="109" y="79">Yes</text><text x="276" y="79">No</text>
+<text x="215" y="176">Yes</text><text x="351" y="176">No</text>
+</g>
+<g class="test" transform="translate(210 31)"><rect x="-83" y="-19" width="166" height="38" rx="19"/><text y="6">E₃ rep = 1″?</text></g>
+<g class="test" transform="translate(282 129)"><rect x="-83" y="-19" width="166" height="38" rx="19"/><text y="6">E₃ rep = 1?</text></g>
+<g class="leaf" transform="translate(78 129)"><rect x="-57" y="-19" width="114" height="38" rx="5"/><text y="6">Hᵤ = 1′</text></g>
+<g class="leaf" transform="translate(211 219)"><rect x="-57" y="-19" width="114" height="38" rx="5"/><text y="6">Hᵤ = 1′</text></g>
+<g class="leaf" transform="translate(354 219)"><rect x="-57" y="-19" width="114" height="38" rx="5"/><text y="6">Hᵤ = 1″</text></g>
+</svg>
+<figcaption>The tree uses the charged lepton E₃ to choose a representation for the up-type Higgs H<sub>u</sub>. Both 1″ and 1 lead to 1′. The two sectors have no obvious direct link, so this pattern could reflect which models the agent happened to explore.</figcaption>
+</figure>
+</div>
+<div class="knowledge-grid">
+<div>
+<h3>Do these preferences help a new search?</h3>
+<p>We tested the rules in fresh, smaller runs. Each matching rule votes for a move, adding 50% of its original weight before normalization. The solver still enforces every hard constraint, and all other legal choices remain available.</p>
+<p>In these runs, the rules increased the valid model rate by up to <b>2×</b> and the discovery rate by up to <b>3×</b>.</p>
+<details><summary>How did a decision qualify?</summary><p>One action had to receive more than 95% of the visits and have a positive estimated value. We grouped states by construction progress, required at least ten examples per group and limited each tree to depth three.</p></details>
+</div>
+<figure class="paper-figure">
+<a href="assets/knowledge.png" aria-label="Enlarge the knowledge discovery curves"><img src="assets/knowledge.png" loading="lazy" width="1930" height="2048" alt="Six learning curves comparing rule-guided search in blue with the original search in orange. Final valid and discovery rates are higher with rules across all three spaces."></a>
+<figcaption>Each row shows one search space. Runs with the learned preferences (blue) finished with higher valid model rates on the left and higher discovery rates on the right than runs without them (orange).</figcaption>
+</figure>
+</div>
+</section></div>
+<div class="dark"><section id="co-scientist" class="wrap pad">
+<div class="eyebrow">09 / Toward an AI co-scientist</div>
+<h2>Could AI help discover a new law of nature?</h2>
+<p class="mission">Imagine a team of scientists and an AI explaining an observation that defies every existing theory. Together they predict a second, unseen effect and publish exactly how to test it. An independent lab runs the experiment and sees the effect for the first time.</p>
+<ol class="research-steps">
+<li><span>01 / CDRL</span><h3>Find rival explanations</h3>
+<p><a href="#models">CDRL</a> finds compact theories that fit neutrino data. When a check exposes a contradiction, the agent learns which assumptions rule out a whole family of theories.</p></li>
+<li><span>02 / CDES</span><h3>Improve the tools</h3>
+<p>On the DUNE photon benchmark, the Celeritas developers reached 25× the original speed. With <a href="../cdes/">CDES</a>, the team reached <a href="../cdes/#combined">51×</a> while preserving photon step counts and detector images.</p></li>
+<li><span>03 / Research goal</span><h3>Design the crucial test</h3>
+<p>We aim to connect these projects so scientists can ask which experiment would teach us the most, given its cost and precision. If every prediction fails, the search for explanations begins again.</p></li>
+</ol>
+<p class="vision-bridge">When several models fit the data, where should we look for evidence that could change our minds?</p>
+<div class="experiment" id="experiment">
+<div>
+<div class="eyebrow">Cancer research | Interactive example</div>
+<h3>Where would you place one radiation detector?</h3>
+<p>In radiotherapy research, physicists use Geant4 to simulate how a beam deposits energy in a water tank. A detector measures the dose across the beam at a fixed depth.</p>
+<p>Three models agree at the center. You have one measurement. Where would it tell the models apart?</p>
+<p class="note">These synthetic curves show dose relative to the beam center. Assume a margin of ±3 percentage points for each prediction.</p>
+</div>
+<div class="dose-demo">
+<div class="switch" role="group" aria-label="Detector position" id="locations">
+<button type="button" data-position="0" aria-pressed="true">Center</button><button type="button" data-position="60" aria-pressed="false">Beam edge</button><button type="button" data-position="95" aria-pressed="false">Outside</button>
+</div>
+<svg viewBox="0 0 470 210" id="beam" role="img" aria-label="Three hypothetical radiation dose profiles overlap at the beam center, separate near the edge and converge outside the beam. A gold line marks the detector.">
+<g fill="none" stroke="#486370" stroke-dasharray="3 4">
+<path d="M48 40H444M48 112H444M48 184H444"/>
+</g>
+<g fill="#c8dcdf" font-size="13">
+<text x="48" y="18">Relative dose</text>
+<g text-anchor="end"><text x="41" y="45">100%</text><text x="41" y="117">50%</text><text x="41" y="189">0%</text></g>
+<text x="48" y="205">Center</text><text x="444" y="205" text-anchor="end">Outside</text>
+</g>
+<g id="profiles" fill="none" stroke-width="2.75">
+<path class="model-a"/><path class="model-b" stroke-dasharray="8 4"/><path class="model-c" stroke-dasharray="2 4" stroke-linecap="round"/>
+</g>
+<g id="probe">
+<path d="M0 27V185" stroke="#ffca6b" stroke-width="2"/><path fill="#ffca6b" d="M-6 24H6L0 33Z"/>
+<g stroke="#113544" stroke-width="1.5"><circle r="5" class="model-a"/><circle r="5" class="model-b"/><circle r="5" class="model-c"/></g>
+</g>
+</svg>
+<label class="position-label" for="beam-position">Detector position</label>
+<input id="beam-position" type="range" min="0" max="100" step="1" value="0">
+<div class="dose-values" role="group" aria-label="Predicted relative doses">
+<span class="model-a">Model A <b></b></span><span class="model-b">Model B <b></b></span><span class="model-c">Model C <b></b></span>
+</div>
+<p id="conclusion" aria-live="polite"></p>
+</div>
+</div>
+<div class="mission-detail"><div>
+<h3>Which theory could DUNE rule out?</h3>
+<p>Two neutrino theories can fit today’s data yet predict different amounts of CP violation. The Deep Underground Neutrino Experiment aims to measure the phase δ<sub>CP</sub> more precisely. We could ask whether its precision is enough to resolve that difference.</p>
+<a class="textlink" href="../cdes/#combined">See how CDES speeds up photon transport for DUNE →</a>
+</div><div>
+<h3>What would an AI co-scientist do?</h3>
+<p>It could compare thousands of possible detector positions, account for measurement uncertainty and recommend the most informative test. If the reading fell outside every prediction, researchers could recheck the detector and look for a shared error in the models.</p>
+<a class="textlink" href="../cdes/#impact">Explore Geant4 in cancer research and spaceflight →</a>
+</div></div>
+</section></div>
+<section id="cite" class="wrap pad columns">
+<div><div class="eyebrow">10 / Publication</div><h2>Paper and citation</h2></div>
+<div>
+<h3>International Conference on Learning Representations</h3>
+<p>Accepted at ICLR 2027 | Code available soon</p>
+<div class="actions"><a class="button" href="https://arxiv.org/abs/2608.20686">arXiv ↗</a><button class="button outline" id="copy">Copy BibTeX</button></div>
+<details><summary>BibTeX</summary>
+<pre id="bib">@inproceedings{jha2027cdrl,
+  title = {{CDRL}: Certification-Driven Reinforcement Learning for Neutrino Flavor Model Discovery},
+  author = {Jha, Piyush and Rudolph, Jake and Knapp-Pérez, Victoria and Fieg, Max and Ghosh, Aishik and Ganesh, Vijay},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://arxiv.org/abs/2608.20686}
+}</pre></details>
+<div class="venue"><div class="eyebrow">Presented at CERN (IML 2026)</div>
+<h3>8th Inter-Experimental LHC Machine Learning Workshop</h3>
+<p>13 November 2026</p></div>
+</div></section>
+</main>
+<footer class="wrap"><a href="../scientific_discovery.html">← AI for Scientific Discovery</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
