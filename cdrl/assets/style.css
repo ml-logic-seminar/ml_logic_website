@@ -44,8 +44,23 @@ h1{font-size:clamp(94px,10vw,143px);line-height:.97;margin:24px 0 15px;font-weig
 .fulltitle span{display:block;color:var(--teal)}
 p{color:var(--body);margin-bottom:17px}
 .lede{font-size:clamp(17px,1.37vw,20px);line-height:1.55;margin-top:22px;max-width:520px;letter-spacing:-.015em}
-.art{position:relative;width:113%;margin-left:-6%}
-#field{display:block;width:100%;aspect-ratio:600/516}
+.hero-figure{margin:0;min-width:0}
+.hero-figure figcaption{max-width:58ch;margin:12px auto 0;text-align:center;text-wrap:balance}
+.ring-demo{margin-left:5%}
+.ring-demo figcaption small{display:block;margin-top:6px;font-size:13px}
+.ring-demo figcaption a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.water-tank{border-radius:8px;background:#0b2d40;color:#f3fbff;overflow:hidden}
+.tank-heading,.tank-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 5%}
+.tank-heading{padding-bottom:0;font-size:clamp(16px,1.35vw,19px)}
+.tank-heading span{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:1.1px;color:#a6d2da}
+#field{display:block;width:100%;aspect-ratio:520/356}
+.tank-controls{padding-top:0}
+.tank-controls .switch{background:#183e50;border:1px solid #426678;padding:3px}
+.tank-controls .switch button{color:#dbefef;font-size:14px;padding:6px 14px;min-height:34px}
+.tank-controls .switch button[aria-pressed=true],.tank-controls .switch button[aria-pressed=true]:hover{background:var(--light);color:var(--ink)}
+.tank-controls .switch button[aria-pressed=false]:hover{background:#255569;color:white}
+.tank-controls #motion{position:static;flex-shrink:0;border-color:#759fa8;color:white}
+.tank-controls #motion:hover{background:#215066}
 #motion{border-radius:50%;position:absolute;bottom:4%;right:6%;width:34px;height:34px;border:1px solid #a8c3c3;font:700 14px/1 Space;color:var(--teal)}
 #motion:hover{background:#d3e5df}
 .credits{border-top:1px solid var(--line);padding:27px 0 34px}
@@ -99,7 +114,6 @@ td,th{padding:10px 5px;border-bottom:1px solid var(--line)}
 footer{padding-block:26px;border-top:1px solid var(--line);font-size:15px;font-weight:650}
 @media(max-width:1050px){
   .wrap{width:90%}
-  .art{width:110%}
   .actions{gap:9px}
   .button,button.button{padding:13px 16px}
   .actions .textlink{padding:6px}
@@ -110,7 +124,8 @@ footer{padding-block:26px;border-top:1px solid var(--line);font-size:15px;font-w
 @media(max-width:850px){
   .wrap{width:89%}
   .split{grid-template-columns:1fr;gap:8px}
-  .art{width:100%;max-width:480px;margin:-8px auto -22px}
+  .hero-figure{width:100%;max-width:480px;margin:auto}
+  .ring-demo{margin-top:22px}
   .split{padding:44px 0 50px}
   .fulltitle{font-size:clamp(27px,4.7vw,35px)}
   .fulltitle span{display:block}
@@ -138,7 +153,7 @@ footer{padding-block:26px;border-top:1px solid var(--line);font-size:15px;font-w
   .intro h1{margin:20px 0 12px}
   .lede{font-size:16px;margin-top:18px}
   .fulltitle span{display:inline}
-  .art{width:108%;margin:-4px -4% -25px}
+  .tank-controls .switch button{font-size:13px;padding-inline:9px}
   .authors{font-size:15px}
   .actions{font-size:14px;margin-top:22px}
   .button,button.button{font-size:14px;padding:12px 14px}

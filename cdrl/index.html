@@ -44,7 +44,23 @@
 <p>Could AI design the experiment that overturns its own best theory? We want to combine CDRL’s search with faster simulations from <a href="../cdes/">CDES</a> to tackle questions from particle physics to <a href="../cdes/#impact">cancer research</a>.</p>
 </div>
 </div>
-<div class="art"><canvas id="field" role="img" aria-label="An artistic interpretation of particle tracks with the three neutrino flavors"></canvas><button id="motion" aria-label="Pause illustration">Ⅱ</button></div>
+<figure class="hero-figure ring-demo">
+<div class="water-tank">
+<div class="tank-heading"><b>Super-Kamiokande</b><span>Schematic</span></div>
+<canvas id="field" role="img" aria-label="A dashed arrow marks the incoming neutrino direction. Light from a muon forms a sharp ring on the detector wall."></canvas>
+<div class="tank-controls">
+<div class="switch" role="group" aria-label="Compare Cherenkov rings">
+<button type="button" aria-pressed="true" data-event="muon">Muon-like</button>
+<button type="button" aria-pressed="false" data-event="electron">Electron-like</button>
+</div>
+<button type="button" id="motion" aria-label="Pause illustration">Ⅱ</button>
+</div>
+</div>
+<figcaption>
+<span aria-live="polite" id="ring-caption">A muon neutrino can produce a muon in water. The muon emits a cone of Cherenkov light that forms a sharp ring on the detector wall.</span>
+<small>Based on the T2K Collaboration’s <a href="https://t2k-experiment.org/super-kamiokande-event-displays/">Super-Kamiokande event displays</a>.</small>
+</figcaption>
+</figure>
 </div>
 <div class="wrap credits">
 <div class="authors">
