@@ -68,6 +68,12 @@ p{color:var(--body);margin-bottom:17px}
 .authors{font-size:16px;font-weight:650;letter-spacing:-.02em}
 sup{font-size:.59em;line-height:0}
 .authors sup{color:var(--teal);margin-left:2px}
+.lead-author{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.author-site,.author-email{color:var(--teal)}
+.author-site span{font-size:14px}
+.author-role{font-size:12px;font-weight:600;letter-spacing:0;color:#006858;background:#d8efea;border-radius:4px;padding:1px 6px}
+.author-email{display:grid;place-items:center;width:30px;height:30px;border-radius:4px}
+.author-email:hover,.author-email:focus-visible{background:#d8efea}
 .institutes{color:var(--body);font-size:14px;gap:3px 20px;margin-top:8px}
 .dark{color:white;background:var(--ink)}
 .dark p{color:#d6e4e6}
