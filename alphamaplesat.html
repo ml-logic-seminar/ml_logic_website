@@ -1,0 +1,225 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaMapleSAT | MATH4AI @ AAAI 2027</title>
+<meta name="description" content="AlphaMapleSAT uses Monte Carlo tree search and SAT solver deductions to split hard problems across many cores. Explore an example and compare timings with March.">
+<meta name="citation_title" content="AlphaMapleSAT: Deductively-Guided MCTS Planning for Cube-and-Conquer Solving of Hard Combinatorial Problems">
+<meta name="citation_author" content="Piyush Jha">
+<meta name="citation_author" content="Zhengyu Li">
+<meta name="citation_author" content="Zhengyang John Lu">
+<meta name="citation_author" content="Raymond Zeng">
+<meta name="citation_author" content="Maxim Zhulin">
+<meta name="citation_author" content="Curtis Bright">
+<meta name="citation_author" content="Vijay Ganesh">
+<meta name="citation_conference_title" content="MATH4AI Workshop at AAAI 2027">
+<link rel="icon" href="assets/img/ams/logo.png">
+<link rel="preload" href="cdrl/assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cdrl/assets/style.css">
+<link rel="stylesheet" href="assets/ams/byline.css">
+<link rel="stylesheet" href="assets/ams/project.css">
+<script defer src="assets/ams/project.js"></script>
+</head>
+<body id="top" class="no-script">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<nav class="wrap" aria-label="Project">
+  <a class="brand" href="machine_learning_parallel_sat.html"><img src="assets/img/ams/logo.png" alt="">Parallel SAT</a>
+  <div class="navlinks">
+    <a href="#planning">Planning</a>
+    <a href="#cubes">Hard cubes</a>
+    <a href="#results">Results</a>
+    <a href="#paper">Paper &amp; code</a>
+  </div>
+  <a class="textlink" href="https://arxiv.org/abs/2401.13770">arXiv ↗</a>
+</nav>
+</header>
+<main id="main">
+<div class="hero">
+  <div class="wrap split">
+    <div class="intro">
+      <div class="kicker venues"><a href="https://sites.google.com/view/math4aiworkshop2027"><strong>Accepted at MATH4AI @ AAAI 2027</strong></a></div>
+      <h1>AlphaMapleSAT</h1>
+      <p class="fulltitle">Deductively-Guided MCTS Planning for Cube-and-Conquer Solving of Hard Combinatorial Problems</p>
+      <p class="lede">One hard subproblem can leave 127 cores waiting. AlphaMapleSAT uses Monte Carlo tree search to plan how to split the work. A SAT solver tells it what each choice implies.</p>
+      <div class="actions">
+        <a class="button" href="#results">See results ↓</a>
+        <a class="button outline" href="https://arxiv.org/abs/2401.13770">arXiv preprint ↗</a>
+        <a class="textlink" href="https://github.com/piyush-J/AlphaMapleSAT">Code ↗</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="tree-panel" id="split-demo">
+        <div class="tree-head">
+          <b>Which split first?</b>
+          <div class="switch" role="group" aria-label="Choose a first split">
+            <button type="button" data-root="x" aria-pressed="true">Split x</button>
+            <button type="button" data-root="y" aria-pressed="false">Split y</button>
+          </div>
+        </div>
+        <svg class="tree" viewBox="0 0 460 284" role="img" aria-labelledby="tree-title tree-description">
+          <title id="tree-title">Two levels of a cube-and-conquer splitting tree</title>
+          <desc id="tree-description">Splitting x forces a or b. Each split on z then forces one more variable in each of four cubes.</desc>
+          <g class="connectors" fill="none">
+            <path d="M230 44 C230 77 116 52 116 102 M230 44 C230 77 344 52 344 102"/>
+            <path class="deep" d="M116 146 C116 175 59 162 59 206 M116 146 C116 175 173 162 173 206 M344 146 C344 175 287 162 287 206 M344 146 C344 175 401 162 401 206"/>
+          </g>
+          <g class="labels">
+            <text x="132" y="60">True</text><text x="328" y="60">False</text>
+            <text x="42" y="181">T</text><text x="190" y="181">F</text><text x="270" y="181">T</text><text x="418" y="181">F</text>
+          </g>
+          <rect x="189" y="6" width="82" height="38" rx="19" fill="#a2efdb"/>
+          <text id="root-label" class="root-label" x="230" y="31">x</text>
+          <g class="branches">
+            <rect x="50" y="98" width="132" height="50" rx="7"/><rect x="278" y="98" width="132" height="50" rx="7"/>
+            <text class="forced" x="116" y="117">forces a</text><text class="forced" x="344" y="117">forces b</text>
+            <text x="116" y="138">split z</text><text x="344" y="138">split z</text>
+          </g>
+          <g class="leaves">
+            <rect x="7" y="206" width="104" height="56" rx="6"/><rect x="121" y="206" width="104" height="56" rx="6"/>
+            <rect x="235" y="206" width="104" height="56" rx="6"/><rect x="349" y="206" width="104" height="56" rx="6"/>
+            <text class="cube" x="59" y="228">x ∧ z</text><text class="cube" x="173" y="228">x ∧ ¬z</text>
+            <text class="cube" x="287" y="228">¬x ∧ z</text><text class="cube" x="401" y="228">¬x ∧ ¬z</text>
+            <text class="extra" x="59" y="250">+ e</text><text class="extra" x="173" y="250">+ f</text>
+            <text class="extra" x="287" y="250">+ g</text><text class="extra" x="401" y="250">+ h</text>
+          </g>
+        </svg>
+        <div class="tree-foot">
+          <span aria-live="polite" id="feedback">2 forced variables per cube</span>
+          <button type="button" id="replay">↻ Replay</button>
+        </div>
+      </div>
+      <figcaption>In this example, x and y each force one variable per branch. Only x unlocks a second deduction when you split on z. <a href="#rules">See the rules</a>.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap credits" id="authors">
+    {% include ams-authors.html %}
+  </div>
+</div>
+<div class="dark">
+  <div class="wrap numbers">
+    <div><b>7.57×</b><span>Peak wall-clock speedup over March on Kochen–Specker order 21 with SMS</span></div>
+    <div><b>44 → 1</b><span>Hard cubes on order 21 with SAT+CAS at a variable cutoff of 80</span></div>
+    <div><b>10.01 h</b><span>Order 22 with SMS. March reached the five-day limit.</span></div>
+  </div>
+</div>
+<section class="wrap pad" id="planning">
+  <div class="eyebrow">01 / Planning</div>
+  <div class="columns">
+    <h2>What can a solver teach a search algorithm?</h2>
+    <div>
+      <p>Boolean satisfiability (SAT) asks whether any assignment of true and false values makes a formula true. Choose a variable, fix it to true in one branch and false in the other, and you have two smaller problems. Each path through the tree fixes a set of choices called a <strong>cube</strong>.</p>
+      <p>Choosing one variable can force others. For example, if x implies a, setting x to true also fixes a. March scores a split by how much the solver can deduce on both sides. Two moves can tie now and lead to very different deductions later.</p>
+    </div>
+  </div>
+  <div class="stages">
+    <div><h3>Probe</h3><p>The solver tries both values of each candidate and counts the deductions. This gives the planner its first estimate of which moves are promising.</p></div>
+    <div><h3>Plan</h3><p>Following the idea behind AlphaZero, Monte Carlo tree search looks several decisions ahead. Here the solver supplies the feedback directly. The planner runs ten simulations per decision, with no neural network to train.</p></div>
+    <div><h3>Conquer</h3><p>Workers solve the resulting cubes in parallel. A single satisfying assignment proves SAT. Ruling out every cube proves UNSAT. Because each split keeps both branches, a poor choice can cost time without changing the answer.</p></div>
+  </div>
+  <details id="rules">
+    <summary>Check the logic behind the example</summary>
+    <p>The first four rules make x and y look equally useful. The last four explain why a second decision on z reveals more after x. Read ¬ as “not”, ∧ as “and” and ⇒ as “implies”.</p>
+    <div class="logic" aria-label="Implications in the example">
+      <span>x ⇒ a</span><span>¬x ⇒ b</span><span>y ⇒ c</span><span>¬y ⇒ d</span>
+      <span>a ∧ z ⇒ e</span><span>a ∧ ¬z ⇒ f</span><span>b ∧ z ⇒ g</span><span>b ∧ ¬z ⇒ h</span>
+    </div>
+    <p>Take x and z both true. The first rule forces a, then a together with z forces e. With y and z true, only c follows. The four leaves cover every assignment in either tree. The example fixes z as the second decision to isolate the effect of the first.</p>
+    <a class="textlink" href="#split-demo">Try the two trees ↑</a>
+  </details>
+  <details>
+    <summary>How does the planner score a split?</summary>
+    <p>Let p and q be the propagation rates for the true and false branches. The planner normalizes March’s score <strong>pq + p + q</strong> to get its starting preference for the variable. Its PUCT selection rule balances that preference and the rewards seen so far against how often it has explored each move.</p>
+    <p>Boolean constraint propagation supplies feedback partway through a simulation. The planner averages the two branches as it passes values back up the tree. After the simulation budget runs out, it commits to the variable with the highest reward observed across simulations.</p>
+  </details>
+</section>
+<section class="tint" id="cubes">
+  <div class="wrap pad">
+    <div class="eyebrow">02 / Work distribution</div>
+    <div class="columns hard-layout">
+      <div>
+        <h2>What keeps the last core busy?</h2>
+        <p>On the order-21 Kochen–Specker benchmark, a few cubes consumed hours of CPU time. A worker with one of these cubes can hold up the entire run.</p>
+        <p>We counted every cube that took more than 5,000 CPU seconds to solve. At a cutoff of 80, March generated 44 of these hard cubes. AlphaMapleSAT generated just one.</p>
+      </div>
+      <figure class="hard-counts">
+        <div class="chartHead">
+          <b>Variable cutoff</b>
+          <div class="switch" role="group" aria-label="Variable cutoff">
+            <button type="button" data-cutoff="70" aria-pressed="false">70</button>
+            <button type="button" data-cutoff="75" aria-pressed="false">75</button>
+            <button type="button" data-cutoff="80" aria-pressed="true">80</button>
+          </div>
+        </div>
+        <div id="counts" aria-live="polite">
+          <div><b>March</b><span id="march-total">44 hard cubes</span></div>
+          <div class="units" id="march-grid" aria-hidden="true"></div>
+          <div><b>AlphaMapleSAT</b><span id="ams-total">1 hard cube</span></div>
+          <div class="units" id="ams-grid" aria-hidden="true"></div>
+        </div>
+        <figcaption>Each filled square counts one hard cube. The cutoff controls how many variables the cubing stage eliminates before handing work to the solver. KS 21 with SAT+CAS on 128 cores.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section id="results" class="wrap pad">
+  <div class="eyebrow">03 / Results</div>
+  <h2>Same solver, different splits</h2>
+  <p class="narrow">Each comparison changes the cubing method and keeps the worker solver fixed. On instances where both methods finished, AlphaMapleSAT cut elapsed time by a factor of <strong>1.61× to 7.57×</strong> across three families of problems.</p>
+  <div class="chartHead">
+    <b>Elapsed time on 128 cores</b>
+    <div class="switch" role="group" aria-label="Worker solver">
+      <button type="button" data-solver="sms" aria-pressed="true">SMS</button>
+      <button type="button" data-solver="cas" aria-pressed="false">SAT+CAS</button>
+    </div>
+  </div>
+  <div id="timings" aria-live="polite">
+    <table id="sms">
+      <caption>SAT Modulo Symmetries (SMS)</caption>
+      <thead><tr><th scope="col">Instance</th><th scope="col">March</th><th scope="col">AlphaMapleSAT</th><th scope="col">Speedup</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Murty–Simon D₂(15,56)</th><td>0.37 h</td><td>0.23 h</td><td>1.61×</td></tr>
+        <tr><th scope="row">KS 20</th><td>0.50 h</td><td>0.16 h</td><td>3.12×</td></tr>
+        <tr class="best"><th scope="row">KS 21</th><td>8.18 h</td><td>1.08 h</td><td>7.57×</td></tr>
+        <tr><th scope="row">KS 22</th><td>Timeout</td><td>10.01 h</td><td>N/A</td></tr>
+      </tbody>
+    </table>
+    <table id="cas">
+      <caption>SAT with a computer algebra system (SAT+CAS)</caption>
+      <thead><tr><th scope="col">Instance</th><th scope="col">March</th><th scope="col">AlphaMapleSAT</th><th scope="col">Speedup</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ramsey (8,3)</th><td>2.16 h</td><td>0.94 h</td><td>2.30×</td></tr>
+        <tr><th scope="row">KS 19</th><td>0.17 h</td><td>0.08 h</td><td>2.13×</td></tr>
+        <tr><th scope="row">KS 20</th><td>0.60 h</td><td>0.31 h</td><td>1.93×</td></tr>
+        <tr class="best"><th scope="row">KS 21</th><td>5.59 h</td><td>1.74 h</td><td>3.21×</td></tr>
+        <tr><th scope="row">KS 22</th><td>Timeout</td><td>16.34 h</td><td>N/A</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">KS denotes Kochen–Specker. Times include cubing and solving. The time limit was five days. Speedups are only reported for completed pairs. The solver encodings differ, so compare methods within each table.</p>
+  <details>
+    <summary>What about other ways to use 128 cores?</summary>
+    <p>Portfolio solvers run several strategies on the same formula. They can be faster on smaller instances. On KS 19 with SAT+CAS, Painless finished in about two minutes and AlphaMapleSAT took about five. On KS 22, Painless ran out of memory, Mallob reached its one-day limit, and March reached its five-day limit. AlphaMapleSAT with SAT+CAS finished in 16.34 hours.</p>
+  </details>
+</section>
+<section class="dark" id="paper">
+  <div class="wrap pad">
+    <div class="eyebrow">04 / Paper &amp; code</div>
+    <h2>AlphaMapleSAT</h2>
+    <p class="narrow"><a href="https://sites.google.com/view/math4aiworkshop2027">MATH4AI Workshop at AAAI 2027</a> | 22 February 2027 | Montréal, Canada</p>
+    <div class="actions">
+      <a href="https://arxiv.org/abs/2401.13770">Earlier preprint on arXiv ↗</a>
+      <a href="https://github.com/piyush-J/AlphaMapleSAT">Cubing code ↗</a>
+      <a href="https://github.com/BrianLi009/AlphaMapleSAT-CnC">Parallel runner ↗</a>
+      <a href="mailto:piyush.jha@gatech.edu">Email Piyush Jha ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a href="machine_learning_parallel_sat.html">← Machine Learning for Parallel SAT</a><a href="#top">Top ↑</a></footer>
+</body>
+</html>

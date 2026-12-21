@@ -1,0 +1,10 @@
+.ams-byline, .ams-affiliations {display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 21px}
+.ams-byline {font-size:16px; font-weight:600}
+.ams-byline span {white-space:nowrap}
+.ams-byline sup {font-size:11px; margin-left:2px; line-height:0}
+.ams-contact {display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; vertical-align:middle}
+.ams-contact:hover {background:#d8efea; border-radius:4px}
+.ams-affiliations {font-size:14px; line-height:1.55; margin-top:8px; color:#465f6b}
+.paper-card .ams-byline {font-size:15px; gap:4px 15px}
+.paper-card .ams-affiliations {gap:4px 15px}
+.paper-card .ams-affiliations span:last-child {flex-basis:100%}
